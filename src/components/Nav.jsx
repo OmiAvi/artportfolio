@@ -1,14 +1,14 @@
 import { useEffect, useState } from 'react'
-import { Link, useLocation } from 'react-router-dom'
+import { Link, useLocation } from '@tanstack/react-router'
 import { useShop } from '../context/ShopContext'
 import './Nav.css'
 
 const LINKS = [
-  { to: '/#works', label: 'Works' },
-  { to: '/#architecture', label: 'Architecture' },
-  { to: '/#about', label: 'About' },
+  { to: '/', hash: 'works', label: 'Works' },
+  { to: '/', hash: 'architecture', label: 'Architecture' },
+  { to: '/', hash: 'about', label: 'About' },
   { to: '/shop', label: 'Shop' },
-  { to: '/#contact', label: 'Contact' },
+  { to: '/', hash: 'contact', label: 'Contact' },
 ]
 
 export default function Nav() {
@@ -30,13 +30,15 @@ export default function Nav() {
 
   return (
     <nav className={`nav ${scrolled ? 'nav--solid' : ''}`}>
-      <Link className="nav__mark" to="/#top">
+      <Link className="nav__mark" to="/" hash="top">
         YM
       </Link>
       <ul className="nav__links">
         {LINKS.map((l) => (
-          <li key={l.to}>
-            <Link to={l.to}>{l.label}</Link>
+          <li key={l.hash ?? l.to}>
+            <Link to={l.to} hash={l.hash}>
+              {l.label}
+            </Link>
           </li>
         ))}
         <li>

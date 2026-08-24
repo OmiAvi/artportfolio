@@ -1,8 +1,11 @@
 import { createContext, useContext, useMemo, useState } from 'react'
+import { useServerFn } from '@tanstack/react-start'
+import { saveOrder } from '../server/orders'
 
 const ShopContext = createContext(null)
 
 export function ShopProvider({ children }) {
+  const saveOrderFn = useServerFn(saveOrder)
   const [items, setItems] = useState([]) // [{ work, qty }]
   const [cartOpen, setCartOpen] = useState(false)
   const [checkoutOpen, setCheckoutOpen] = useState(false)
@@ -54,6 +57,12 @@ export function ShopProvider({ children }) {
     setReceipt(order)
     setCheckoutOpen(false)
     clearCart()
+
+    // Persist to D1 in the background — a demo order that fails to save
+    // shouldn't block the receipt animation the user is here to see.
+    saveOrderFn({ data: order }).catch((err) => {
+      console.error('Failed to save order:', err)
+    })
   }
 
   const closeReceipt = () => setReceipt(null)

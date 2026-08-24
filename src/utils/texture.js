@@ -4,6 +4,11 @@ import * as THREE from 'three'
 // piece of art rather than a flat color swatch. Swap for a real photo by
 // passing an `imageUrl` into FramedArtwork instead of relying on this.
 export function generateArtworkTexture({ palette, mode = 'painterly', seed = 1 }) {
+  // Canvas is a browser-only API — during SSR this just isn't renderable yet;
+  // callers should compute this client-side (useEffect, not useMemo) and
+  // treat a null return as "not ready".
+  if (typeof document === 'undefined') return null
+
   const size = 1024
   const canvas = document.createElement('canvas')
   canvas.width = size

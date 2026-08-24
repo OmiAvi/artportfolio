@@ -1,17 +1,16 @@
 import { useEffect } from 'react'
-import { useLocation } from 'react-router-dom'
+import { useLocation } from '@tanstack/react-router'
 
 // Scrolls to the section named by the URL hash whenever the route or hash
-// changes — needed because React Router doesn't do this automatically, and
-// Nav's section links (e.g. "/#works") need to work both when already on
-// the home page and when navigating there from another route.
+// changes — Nav's section links (e.g. to="/" hash="works") update the hash
+// without a route change, so this listens for both.
 export default function ScrollToHash() {
-  const { pathname, hash } = useLocation()
+  const location = useLocation()
+  const { pathname, hash } = location
 
   useEffect(() => {
     if (hash) {
-      const id = hash.slice(1)
-      const el = document.getElementById(id)
+      const el = document.getElementById(hash)
       if (el) {
         el.scrollIntoView({ behavior: 'smooth' })
         return

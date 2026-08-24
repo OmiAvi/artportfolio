@@ -1,19 +1,23 @@
 import { motion } from 'framer-motion'
 import { works } from '../data/works'
 import { generateArtworkTexture } from '../utils/texture'
-import { useMemo } from 'react'
+import { useEffect, useState } from 'react'
 import './WorksSection.css'
 
 function useThumb(work) {
-  return useMemo(() => {
-    if (work.image) return work.image
+  const [src, setSrc] = useState(work.image ?? null)
+
+  useEffect(() => {
+    if (work.image) return
     const tex = generateArtworkTexture({
       palette: work.palette,
       mode: work.mode,
       seed: hashSeed(work.id),
     })
-    return tex.image.toDataURL('image/jpeg', 0.85)
+    if (tex) setSrc(tex.image.toDataURL('image/jpeg', 0.85))
   }, [work])
+
+  return src
 }
 
 function hashSeed(str) {

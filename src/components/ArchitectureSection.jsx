@@ -1,19 +1,23 @@
 import { motion } from 'framer-motion'
-import { useMemo } from 'react'
+import { useEffect, useState } from 'react'
 import { architectureWorks } from '../data/architectureWorks'
 import { generateArtworkTexture } from '../utils/texture'
 import './ArchitectureSection.css'
 
 function useThumb(item) {
-  return useMemo(() => {
-    if (item.image) return item.image
+  const [src, setSrc] = useState(item.image ?? null)
+
+  useEffect(() => {
+    if (item.image) return
     const tex = generateArtworkTexture({
       palette: item.palette,
       mode: item.mode,
       seed: hashSeed(item.id),
     })
-    return tex.image.toDataURL('image/jpeg', 0.85)
+    if (tex) setSrc(tex.image.toDataURL('image/jpeg', 0.85))
   }, [item])
+
+  return src
 }
 
 function hashSeed(str) {
