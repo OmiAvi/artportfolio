@@ -1,0 +1,57 @@
+.about {
+  display: grid;
+  grid-template-columns: 0.85fr 1.15fr;
+  gap: clamp(40px, 6vw, 100px);
+  align-items: center;
+  padding: 100px 6vw;
+  background: var(--wall);
+  max-width: 1400px;
+  margin: 48px auto 56px;
+}
+
+.about__portrait-photo {
+  display: block;
+  width: 100%;
+  aspect-ratio: 4 / 5;
+  object-fit: cover;
+  object-position: center 20%;
+  box-shadow: 0 24px 48px -24px rgba(23, 20, 15, 0.35);
+}
+
+.about__copy blockquote {
+  margin: 18px 0 28px;
+  font-family: var(--serif);
+  font-style: italic;
+  font-weight: 400;
+  font-size: clamp(22px, 2.6vw, 32px);
+  line-height: 1.35;
+  color: var(--ink);
+}
+
+.about__bio {
+  font-family: var(--sans);
+  font-weight: 300;
+  font-size: 15px;
+  line-height: 1.85;
+  color: var(--ink-soft);
+  max-width: 52ch;
+}
+
+.about__cv {
+  display: inline-block;
+  margin-top: 32px;
+  font-family: var(--sans);
+  font-size: 12px;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  text-decoration: none;
+  color: var(--ink);
+  border-bottom: 1px solid var(--brass);
+  padding-bottom: 4px;
+}
+
+@media (max-width: 860px) {
+  .about {
+    grid-template-columns: 1fr;
+  }
+}

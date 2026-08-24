@@ -1,0 +1,107 @@
+.checkout-backdrop {
+  position: fixed;
+  inset: 0;
+  background: rgba(12, 10, 8, 0.6);
+  z-index: 95;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 24px;
+}
+
+.checkout-modal {
+  width: min(440px, 100%);
+  max-height: 86vh;
+  overflow-y: auto;
+  background: var(--paper);
+  padding: 36px 32px 32px;
+  box-shadow: 0 40px 100px rgba(0, 0, 0, 0.4);
+}
+
+.checkout-modal h3 {
+  font-size: 26px;
+  margin-bottom: 22px;
+}
+
+.checkout-modal__list {
+  list-style: none;
+  margin: 0 0 18px;
+  padding: 0;
+}
+
+.checkout-modal__list li {
+  display: flex;
+  justify-content: space-between;
+  font-family: var(--sans);
+  font-size: 13px;
+  padding: 8px 0;
+  border-bottom: 1px solid var(--line);
+}
+
+.checkout-modal__totals {
+  font-family: var(--sans);
+  font-size: 13px;
+  margin-bottom: 20px;
+}
+
+.checkout-modal__totals > div {
+  display: flex;
+  justify-content: space-between;
+  padding: 4px 0;
+  color: var(--ink-soft);
+}
+
+.checkout-modal__grand {
+  margin-top: 6px;
+  padding-top: 10px !important;
+  border-top: 1px solid var(--line);
+  font-family: var(--serif) !important;
+  font-size: 19px !important;
+  color: var(--ink) !important;
+}
+
+.checkout-modal__demo-note {
+  font-family: var(--sans);
+  font-size: 12px;
+  line-height: 1.6;
+  color: var(--ink-soft);
+  background: var(--wall);
+  padding: 12px 14px;
+  margin-bottom: 22px;
+}
+
+.checkout-modal__complete {
+  width: 100%;
+  padding: 15px;
+  background: var(--ink);
+  color: var(--paper);
+  border: none;
+  font-family: var(--sans);
+  font-size: 12px;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  cursor: pointer;
+  transition: background 0.25s ease;
+}
+
+.checkout-modal__complete:hover {
+  background: var(--brass);
+}
+
+.checkout-modal__cancel {
+  width: 100%;
+  margin-top: 10px;
+  padding: 12px;
+  background: none;
+  border: none;
+  font-family: var(--sans);
+  font-size: 12px;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+  color: var(--ink-soft);
+  cursor: pointer;
+}
+
+.checkout-modal__cancel:hover {
+  color: var(--ink);
+}

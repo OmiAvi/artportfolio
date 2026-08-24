@@ -1,0 +1,109 @@
+.hero-overlay {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: flex-end;
+  padding-bottom: clamp(28px, 5cqh, 64px);
+  pointer-events: none;
+  z-index: 10;
+}
+
+.hero-overlay__kicker {
+  position: absolute;
+  top: 11%;
+  font-family: var(--serif);
+  font-style: italic;
+  font-weight: 400;
+  font-size: clamp(14px, 1.6cqw, 20px);
+  letter-spacing: 3px;
+  color: var(--paper);
+  text-transform: uppercase;
+  opacity: 0.75;
+}
+
+.hero-overlay__signature {
+  position: absolute;
+  top: 15%;
+  left: 0;
+  right: 0;
+  display: flex;
+  justify-content: center;
+}
+
+.hero-overlay__name {
+  font-family: var(--display);
+  font-weight: 400;
+  font-size: clamp(56px, 13cqw, 190px);
+  line-height: 0.86;
+  letter-spacing: 2px;
+  text-align: center;
+  color: var(--paper);
+  text-shadow: 0 12px 60px rgba(0, 0, 0, 0.55);
+  margin: 0;
+}
+
+.hero-overlay__name-line {
+  display: block;
+}
+
+.hero-overlay__name-line + .hero-overlay__name-line {
+  margin-top: -4px;
+}
+
+.hero-overlay__cutout {
+  position: absolute;
+  bottom: 0;
+  left: 50%;
+  transform: translateX(-50%);
+  height: clamp(240px, 46cqw, 620px);
+  width: auto;
+  z-index: 2;
+  filter: drop-shadow(0 30px 40px rgba(0, 0, 0, 0.5));
+  pointer-events: none;
+  user-select: none;
+}
+
+.hero-overlay__tagline {
+  margin-top: 18px;
+  font-family: var(--sans);
+  font-weight: 400;
+  font-size: clamp(11px, 1.1cqw, 14px);
+  letter-spacing: 5px;
+  text-transform: uppercase;
+  color: var(--brass-soft);
+}
+
+.hero-overlay__scroll {
+  position: absolute;
+  bottom: 24px;
+  right: 6cqw;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 10px;
+  font-family: var(--sans);
+  font-size: 10px;
+  letter-spacing: 3px;
+  text-transform: uppercase;
+  color: var(--paper);
+  opacity: 0.7;
+}
+
+.hero-overlay__scroll-line {
+  width: 1px;
+  height: 42px;
+  background: linear-gradient(to bottom, var(--paper), transparent);
+  animation: scrollpulse 2.2s ease-in-out infinite;
+}
+
+@keyframes scrollpulse {
+  0%, 100% { opacity: 0.25; transform: scaleY(0.7); transform-origin: top; }
+  50% { opacity: 1; transform: scaleY(1); transform-origin: top; }
+}
+
+@media (max-width: 640px) {
+  .hero-overlay__kicker { top: 16%; }
+  .hero-overlay__scroll { display: none; }
+}

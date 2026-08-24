@@ -1,0 +1,25 @@
+.shop-page {
+  background: var(--wall);
+  min-height: 100svh;
+}
+
+.shop-page__header {
+  max-width: 720px;
+  margin: 0 auto;
+  padding: clamp(140px, 22vh, 200px) 6vw 60px;
+  text-align: center;
+}
+
+.shop-page__header h1 {
+  font-size: clamp(36px, 6vw, 64px);
+  font-weight: 500;
+}
+
+.shop-page__intro {
+  margin: 18px auto 0;
+  max-width: 50ch;
+  font-family: var(--sans);
+  font-size: 14px;
+  line-height: 1.7;
+  color: var(--ink-soft);
+}

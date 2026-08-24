@@ -1,0 +1,79 @@
+@font-face {
+  font-family: 'Williwaw Book';
+  src: url('/fonts/Williwaw-Book.woff2') format('woff2');
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+
+:root {
+  --wall: #ece7dd;
+  --wall-deep: #d9d2c4;
+  --floor: #201d19;
+  --ink: #17140f;
+  --ink-soft: #4a463f;
+  --paper: #f7f4ec;
+  --brass: #a9814a;
+  --brass-soft: #c9a876;
+  --line: rgba(23, 20, 15, 0.12);
+  --line-light: rgba(247, 244, 236, 0.18);
+
+  --display: 'Williwaw Book', 'Bevan', 'Georgia', serif;
+  --serif: 'Fraunces', 'Georgia', serif;
+  --sans: 'Poppins', 'Century Gothic', 'Futura', sans-serif;
+
+  color-scheme: light;
+  color: var(--ink);
+  background: var(--paper);
+  font-synthesis: none;
+  text-rendering: optimizeLegibility;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  margin: 0;
+  font-family: var(--sans);
+  font-weight: 300;
+  color: var(--ink);
+  background: var(--paper);
+  overflow-x: hidden;
+  cursor: url('/cursors/paintbrush.png') 2 2, auto;
+}
+
+#root {
+  min-height: 100svh;
+  width: 100%;
+}
+
+h1, h2, h3, h4 {
+  margin: 0;
+  font-family: var(--serif);
+  font-weight: 500;
+  color: var(--ink);
+}
+
+p {
+  margin: 0;
+}
+
+a {
+  color: inherit;
+}
+
+button {
+  font-family: inherit;
+}
+
+::selection {
+  background: var(--brass-soft);
+  color: var(--ink);
+}
